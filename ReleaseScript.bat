@@ -1,7 +1,7 @@
 @echo on
 
 REM MSBuild
-SET MSBUILD_PATH="C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\amd64\MSBuild.exe"
+SET MSBUILD_PATH="C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\amd64\MSBuild.exe"
 
 REM ビルド
 %MSBUILD_PATH% BookManager.sln /p:Configuration=release;Platform="Any CPU"
