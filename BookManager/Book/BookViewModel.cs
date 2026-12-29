@@ -99,9 +99,9 @@ namespace BookManager.Book
         /// <summary>
         /// 1行追加
         /// </summary>
-        internal void AddBook()
+        internal void AddNewBook()
         {
-            BookViewDatas.Add(new BookViewData() { Operation = OPERATION.INSERT.ToString() });
+            BookViewDatas.Insert(0, new BookViewData() { Operation = OPERATION.INSERT.ToString() });
         }
 
         /// <summary>

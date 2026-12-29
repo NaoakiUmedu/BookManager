@@ -25,15 +25,19 @@ namespace BookManagerTest.Book
         /// AddBook() OK
         /// </summary>
         [TestMethod]
-        public void AddBook_OK_Test()
+        public void AddNewBook_OK_Test()
         {
-            var vm = new BookViewModel();
-            vm.BookViewDatas = testInputData;
+            var vm = new BookViewModel
+            {
+                BookViewDatas = testInputData
+            };
             var before = vm.BookViewDatas.Count;
 
-            vm.AddBook();
+            vm.AddNewBook();
 
             Assert.AreEqual(before + 1, vm.BookViewDatas.Count);
+            // 先頭に新規データが追加されている(元のデータが1こずつずれている)こと
+            Assert.AreEqual("", vm.BookViewDatas[0].BookName);
         }
 
         [TestMethod]

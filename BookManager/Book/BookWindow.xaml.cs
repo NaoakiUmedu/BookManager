@@ -32,7 +32,7 @@ namespace BookManager.Book
         private void Button_Add_Click(object sender, RoutedEventArgs e)
         {
             var vm = this.DataContext as BookViewModel;
-            vm?.AddBook();
+            vm?.AddNewBook();
         }
 
         /// <summary>
