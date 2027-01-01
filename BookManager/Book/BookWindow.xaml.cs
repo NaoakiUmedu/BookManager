@@ -36,6 +36,23 @@ namespace BookManager.Book
         }
 
         /// <summary>
+        /// コピーボタン押下処理
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void Button_Copy_Click(object sender, RoutedEventArgs e)
+        {
+            var selected = this.DataGrid_Book.SelectedItem as BookViewModel.BookViewData;
+            if (selected == null) {
+                // 何も選んでない
+                return;
+            }
+
+            var vm = this.DataContext as BookViewModel;
+            vm?.CopyBook(selected);
+        }
+
+        /// <summary>
         /// 保存ボタン押下
         /// </summary>
         /// <param name="sender"></param>

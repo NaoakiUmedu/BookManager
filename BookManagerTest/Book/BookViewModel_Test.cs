@@ -40,6 +40,32 @@ namespace BookManagerTest.Book
             Assert.AreEqual("", vm.BookViewDatas[0].BookName);
         }
 
+        /// <summary>
+        /// 行コピーのテスト
+        /// </summary>
+        [TestMethod]
+        public void CopyBook_OK_Test()
+        {
+            var vm = new BookViewModel
+            {
+                BookViewDatas = testInputData
+            };
+            var before = vm.BookViewDatas.Count;
+
+            var selected = testInputData[0];
+
+            vm.CopyBook(selected);
+
+            Assert.AreEqual(before + 1, vm.BookViewDatas.Count);
+            // 先頭コピーが追加されていること
+            Assert.AreNotEqual(selected.Id, vm.BookViewDatas[0].Id);    // IDだけ違う
+            Assert.AreEqual(selected.BookName, vm.BookViewDatas[0].BookName);
+            Assert.AreEqual(selected.Auther, vm.BookViewDatas[0].Auther);
+            Assert.AreEqual(selected.Genre, vm.BookViewDatas[0].Genre);
+            Assert.AreEqual(selected.Position, vm.BookViewDatas[0].Position);
+            Assert.AreEqual(selected.Box, vm.BookViewDatas[0].Box);
+        }
+
         [TestMethod]
         public void SaveRead_Test()
         {

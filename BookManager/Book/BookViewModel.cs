@@ -105,6 +105,19 @@ namespace BookManager.Book
         }
 
         /// <summary>
+        /// 1件のデータをコピーして先頭に追加
+        /// </summary>
+        internal void CopyBook(BookViewData from)
+        {
+            AddNewBook();
+            BookViewDatas[0].BookName = from.BookName;
+            BookViewDatas[0].Auther= from.Auther;
+            BookViewDatas[0].Genre = from.Genre;
+            BookViewDatas[0].Position = from.Position;
+            BookViewDatas[0].Box = from.Box;
+        }
+
+        /// <summary>
         /// 本を保存する
         /// </summary>
         internal void SaveBook()
